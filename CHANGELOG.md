@@ -1,5 +1,22 @@
 # Changelog
 
+## 3.14.0 — 2026-10-17 (local, sin publicar — propuesta para revisión del dueño)
+- **Plantilla nueva `templates/historia-lujo/`** — historia 9:16 de 18 s desde 3 fotos: el isotipo se dibuja y abre
+  como iris, Ken Burns alterno, tipografía cinética con un solo sistema de movimiento (IN/OUT/MOVE/IRIS), gráfico de
+  coordenadas que se cuentan, apertura con línea de acento, iris con la silueta del isotipo y cierre "la escena se
+  vuelve el logo" con crossfade al PNG real. Textos, fotos y logo en un bloque `CONFIG`. Grano, viñeta, polvo
+  dorado en 3 profundidades y destellos cálidos, todo determinista. Render local de 18 s en ~40 s (4 workers).
+- **Perfil de marca `kit/marca.json`** + `scripts/marca.py` (`validar`, `css`, `clipper`) y esqueleto público
+  `templates/cliente/` (CLIENTE.md, APRENDIZAJES, HISTORIAL, diccionario, kit/README, kit/marca.json).
+- **`sync.sh init --local`** — área de clientes sin repo privado (git local sin remoto); `new-client` cae a la
+  plantilla pública si no hay `_plantilla`; `push` sin remoto hace commit local; identidad git de respaldo local.
+- **`scripts/cama_sintetica.py`** — cama original (pad + notas) y SFX (whoosh, grave, campana) anclados a eventos,
+  reverb por convolución, cola sin silencio digital. Arreglo provisional de L4/L5 para piezas sin voz.
+- `check.sh`: respeta `EDIT_VIDEO_NODE` (Node 22 portable sin sudo).
+- `recetario-3.md` (Por probar): iris con la silueta del isotipo, apertura con línea de acento, la escena se vuelve
+  el logo. `troubleshooting.md`: Node sin sudo, `letterSpacing` en lint, máscara con forma, push-in bajo el texto.
+- `GUIA.md` §5.1 y §5.2; `aprendizaje.md` (perfil de marca y modo local); `LIMITACIONES.md` (L4/L5).
+
 ## 3.13.2 — 2026-10-15 (radar quincenal)
 - **`qa.sh`: alarma nueva `⚠ BORDE DERECHO NEGRO`** — HyperFrames < 0.8.155 con FFmpeg 7.1/8.0 tiraba a negro las
   8 columnas de la derecha en MP4 de 1080 de ancho (#5559); la alarma de NEGRO (≥ 10 % del cuadro) no lo ve.

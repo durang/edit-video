@@ -1,0 +1,29 @@
+{
+  "$schema_version": 1,
+  "nombre": "<Nombre comercial>",
+  "dominio": "<dominio>",
+  "colores": {
+    "primario": "#000000", "primario_hondo": "#000000", "noche": "#000000", "tinta": "#000000",
+    "acento": "#000000", "acento_logo": "#000000", "resalte": "#000000", "texto": "#FFFFFF", "secundario": "#888888"
+  },
+  "fuentes": {
+    "titular": { "familia": "<Serif o display>", "archivo": "fonts/<archivo>.ttf", "archivo_italica": "", "peso": 500 },
+    "etiqueta": { "familia": "<Mono>", "archivo": "fonts/<archivo>.ttf", "mayusculas": true, "tracking_em": 0.28 },
+    "cuerpo": { "familia": "<Sans>", "archivo": "fonts/<archivo>.ttf" }
+  },
+  "logos": {
+    "oscuro": { "archivo": "logo-claro.png", "w": 0, "h": 0, "isotipo": { "cx": 0, "cy": 0, "h": 0 } },
+    "claro":  { "archivo": "logo.png", "w": 0, "h": 0 }
+  },
+  "iris": { "descripcion": "silueta del isotipo para máscaras/transiciones (coordenadas locales, origen al centro)", "path": "", "path_interior": "" },
+  "tono": { "tratamiento": "tú", "emojis": false, "estilo": "" },
+  "frases": [],
+  "zonas_seguras": { "historia_9x16": { "arriba": 250, "abajo": 420, "lados": 96 } },
+  "movimiento": {
+    "IN": ["expo.out", 0.9], "OUT": ["power2.in", 0.4], "MOVE": ["expo.inOut", 0.9], "IRIS": ["power4.inOut", 1.1],
+    "escalonado_linea": 0.11
+  },
+  "transiciones_firma": [],
+  "tratamiento_foto": { "velo": "", "grano": 0.13, "vineta": 0.55 },
+  "audio": { "musica": "cama sintetizada (scripts/cama_sintetica.py) o pista con licencia", "lufs": -14, "true_peak": -1.5 }
+}

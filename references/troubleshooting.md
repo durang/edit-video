@@ -14,6 +14,10 @@ Describe qué ves y cuándo, o pega el error.
 | **El recorte tiene bordes blandos** | Movimiento demasiado rápido o poca separación de la pared. Se vuelve a grabar, no se arregla en montaje |
 | **Video negro dentro de un recuadro** (el render sale negro pero el preview se ve bien) | Pre-render 1:1: FFmpeg saca `box.mp4` con lo que se ve en el recuadro, a su tamaño exacto; `<video>` sin transform ni clip-path. Grade con FFmpeg, no con CSS. Worker, GPU, caché o render por tramos **no** lo arreglan (probado) |
 | **Rectángulo o astilla al final de un `clip-path` que se cierra a un punto** | Desvanecer la capa (opacity → 0) **durante** el cierre, empezando casi a la vez; nunca dejar que el inset llegue a 0 × 0 visible |
+| **`check.sh`: Node < 22 y sin sudo** (servidor, VPS, caja compartida) | Node portable sin tocar el sistema: bajar `node-v22.x-linux-x64.tar.xz` de nodejs.org a una carpeta propia y ponerla en `EDIT_VIDEO_NODE=<carpeta>/bin` en `~/.config/edit-video/config`; `check.sh` la antepone al `PATH` |
+| **`hyperframes lint`: `gsap_non_transform_motion` en `letterSpacing`** | El tracking animado salta a píxel entero y tiembla al renderizar por cuadros. Tracking fijo + entrada con `x`/`opacity` (o letras sueltas animando `x`) |
+| **Máscara con forma (isotipo) que no escala con GSAP** | No animar el `transform` del `<path>` dentro de `<clipPath>` con las props de GSAP: animar un objeto proxy y escribir `transform` en `onUpdate` (receta "Iris con la silueta del isotipo", `recetario-3.md`) |
+| **El push-in mete al sujeto debajo del texto** | Cambiar el `transform-origin` del Ken Burns hacia el lado contrario del texto (texto arriba → origen arriba) y revisar el ÚLTIMO cuadro de la escena, no el primero |
 | **El clean plate no existe** | Los efectos de capas no se pueden hacer. Se graban 2 s de sala vacía y se repite |
 
 ## Hábitos que evitan casi todo

@@ -96,6 +96,23 @@ movimiento y la palabra baja a su pastilla. El audio nunca se detiene.
 Ejemplos que al director le encantaron y aún no son receta. Formato:
 `- [nombre](enlace) — qué tiene de bueno — intensidad sugerida`
 
+- **Iris con la silueta del isotipo** (historia 9:16 desde fotos, 18 s; pendiente de aprobación del director) —
+  la escena siguiente aparece **dentro** de la forma del isotipo de la marca (cerradura, escudo, gota…) y la forma
+  crece hasta cubrir el cuadro. Técnica: `<clipPath clipPathUnits="userSpaceOnUse">` con el path en coordenadas
+  locales (origen al centro) y `clip-path: url(#id)` en el contenedor HTML de la escena; el `transform` del path
+  (`translate(x y) scale(s)`) se anima con un objeto proxy de GSAP + `onUpdate` (determinista al buscar cuadros).
+  La foto va en el contorno **interior** y el trazo dorado (`pathLength="1"`, `vector-effect: non-scaling-stroke`)
+  en el **exterior**, sobre el fondo: sobre la foto el trazo no se ve. Para cubrir 1080×1920 la escala final es
+  ≈ distancia a la esquina / radio de la parte más estrecha (×46 para una cerradura de r 28). Curva `power4.inOut`
+  1.0–1.15 s. Plantilla: `templates/historia-lujo/`. Intensidad 1.
+- **Apertura con línea de acento** — una línea de 3 px con brillo se dibuja desde el centro (0.45 s `expo.out`), se
+  parte en dos y las dos mitades viajan arriba/abajo abriendo la escena nueva con `clip-path: inset(50% 0 50% 0) → inset(0)`
+  con la **misma** curva y duración (MOVE 0.8 s); la escena saliente se oscurece y empuja un poco. Intensidad 1.
+- **La escena se vuelve el logo** (cierre) — la última escena se encoge dentro del iris hasta caer exactamente sobre
+  el isotipo del lockup (escala = alto del isotipo en pantalla / alto del path), aparece el trazo, crossfade de
+  ~0.25 s al PNG real (lockup pixel-idéntico, `logo-motion-tejido.md`) y el wordmark entra con barrido
+  `inset(0 88% 0 0) → inset(0)`. Brillo enmascarado con el propio PNG (`mask-image`) al final. Intensidad 1.
+
 - **Placa única pre-renderizada** (pieza vertical de ~31 s, 6 tomas + 3 escenas gráficas; pendiente de
   aprobación del director) — todo el metraje (cortes, reencuadre que sigue a la persona, rampas de
   velocidad, push-in, congelado, grade y grano) se pre-renderiza con FFmpeg en **un solo** `footage.mp4`

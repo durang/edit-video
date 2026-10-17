@@ -10,6 +10,24 @@ Ningún agente se acuerda de un video al siguiente. **Aprende porque lo escribe*
 Rutas en `~/.config/edit-video/config` (las escribe `sync.sh init`). Mismas para todos los agentes
 de la máquina.
 
+## Perfil de marca — `kit/marca.json`
+
+La línea de diseño de cada cliente vive en **un** archivo máquina-legible, `clients/<slug>/kit/marca.json`
+(esqueleto en `templates/cliente/kit/marca.json`): colores por rol, fuentes con sus archivos, logos con la caja
+del isotipo (para que una animación aterrice exacta sobre el logo real), silueta del isotipo para máscaras
+(`iris`), tono, frases aprobadas, zonas seguras, tokens de movimiento (IN/OUT/MOVE), transiciones firma,
+tratamiento de foto y audio. `CLIENTE.md` queda para el criterio en prosa.
+
+```bash
+python3 SKILL_DIR/scripts/marca.py validar kit/marca.json            # hex, archivos, zonas seguras
+python3 SKILL_DIR/scripts/marca.py css kit/marca.json                # :root + @font-face para HyperFrames
+python3 SKILL_DIR/scripts/marca.py clipper kit/marca.json > clipper.json   # overlay de niveles 1–2
+```
+
+**Sin acceso al repo privado** (otra persona, otra máquina): `sync.sh init --local [--dir <ruta>]` crea la misma
+estructura solo en esa máquina (git local sin remoto, `_plantilla` desde `templates/cliente/`), y `new-client`
+funciona igual. `push` hace commit local y no sube nada. Más tarde se le puede añadir un remoto privado.
+
 ## El ciclo
 
 **1 · Al empezar** (Paso 2):

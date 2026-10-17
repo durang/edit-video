@@ -10,6 +10,10 @@ w(){ printf '  \033[33m!\033[0m %s\n      → %s\n' "$1" "$2"; warn=1; }
 OS="$(uname -s)"
 if [ "$OS" = "Darwin" ]; then PM="brew install"; else PM="sudo apt-get install -y"; fi
 
+# Node portable (sin sudo): EDIT_VIDEO_NODE=<carpeta>/bin en ~/.config/edit-video/config
+_cfg="$HOME/.config/edit-video/config"
+if [ -f "$_cfg" ]; then _nb=$(sed -n 's/^EDIT_VIDEO_NODE=//p' "$_cfg" | tr -d '"'"'"'"' | head -1); [ -n "$_nb" ] && [ -x "$_nb/node" ] && export PATH="$_nb:$PATH"; fi
+
 echo "── edit-video · preflight ──"
 
 # Node 22+

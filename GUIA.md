@@ -246,6 +246,42 @@ espectro frío → cálido). Tu color de marca entra en el lugar principal de la
 | Pieza larga o de varias escenas, montaje libre | `/general-video` |
 | Presentación navegable (no MP4) | `/slideshow` |
 
+### 5.1 · Historia de marca desde fotos — plantilla "historia de lujo"
+
+**Qué es.** Una historia 9:16 de 15–20 s hecha **solo con fotos** (generadas sin texto o del inventario) y la
+línea de diseño del cliente: el isotipo de la marca abre la pieza como un iris, tres escenas con Ken Burns,
+tipografía cinética, una transición con línea de acento, y cierre en el que la última escena **se vuelve el logo**.
+Cama musical original sintetizada (sin licencias de terceros) o sin música.
+
+**Cómo se pide.**
+- *"Hazme una historia de 18 s con estas 3 fotos, línea de diseño del cliente X."*
+- *"Otra historia como la de la cerradura, con estas fotos y estas frases."*
+
+**Qué recibes.** `.mp4` 1080×1920 H.264 30 fps con audio a −14 LUFS / 48 kHz, el `.html` editable (todos los textos,
+fotos y el logo en un bloque `CONFIG` arriba del archivo) y 4–6 fotogramas clave para revisar.
+
+**Tiempo.** ~10 min de render y revisión si el cliente ya tiene `kit/marca.json`; la primera vez de una marca,
+~1 h (perfil de marca + silueta del isotipo).
+
+**Comandos.**
+```bash
+cp -R SKILL_DIR/templates/historia-lujo mi-historia && cd mi-historia     # o kit/plantilla.html del cliente
+python3 SKILL_DIR/scripts/marca.py css <cliente>/kit/marca.json            # pega el :root de la marca
+python3 SKILL_DIR/scripts/cama_sintetica.py --config <cliente>/kit/cama.json --out assets/audio/cama.wav
+npx hyperframes render -f 30 -q high -o mudo.mp4                         # luego mux + loudnorm (README de la plantilla)
+bash SKILL_DIR/scripts/qa.sh historia.mp4 2 <tiempos de transición>
+```
+
+### 5.2 · Perfil de marca del cliente
+
+**Qué es.** La línea de diseño guardada una vez y usada en cada video: `clients/<slug>/kit/marca.json` (colores,
+fuentes, logos, tono, frases, zonas seguras, transiciones firma). Ver `references/aprendizaje.md`.
+
+**Cómo se pide.** *"Guarda la línea de diseño de X para usarla siempre."* · *"Usa la marca de X."*
+
+**Qué recibes.** El perfil validado (`scripts/marca.py validar`), el `clipper.json` derivado para niveles 1–2 y el
+kit con logos, fuentes y la plantilla aprobada. Sin repo privado: `sync.sh init --local`.
+
 **Estado:** el motor y los skills ya están instalados; la primera pieza desde cero con el estilo
 editorial es la prueba que sigue. Al aprobarla, su estilo entra a la biblioteca.
 

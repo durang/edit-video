@@ -2,6 +2,7 @@
 # edit-video · sync.sh — el ciclo de aprendizaje entre los dos repos.
 #
 #   sync.sh init --clients <git-url> [--src <ruta-clon-edit-video>]   una vez por máquina
+#   sync.sh init --local [--dir <ruta>]    área de clientes SOLO local (sin repo privado; git init local, sin remoto)
 #   sync.sh status                         dónde está cada repo y qué hay sin subir
 #   sync.sh pull                           al EMPEZAR un video: trae lo último de los dos
 #   sync.sh new-client <slug>              crea clients/<slug>/ desde la plantilla
@@ -50,14 +51,22 @@ commit_push(){  # $1 repo, $2 mensaje, $3 público?(1/0)
   if [ "$pub" = 1 ] && ! guard "$r" "$m"; then
     git -C "$r" reset -q; say "  ✗ $(basename "$r"): NO se subió. Mueve eso al repo de clientes."; return 1
   fi
+  if [ -z "$(git -C "$r" remote)" ]; then git -C "$r" commit -qm "$m" && say "  ✓ $(basename "$r") (local, sin remoto): $(git -C "$r" log --oneline -1)"; return 0; fi
   git -C "$r" commit -qm "$m" && git -C "$r" push -q && say "  ✓ $(basename "$r"): $(git -C "$r" log --oneline -1)"
 }
 
 case "${1:-status}" in
   init)
-    shift; URL=""
+    shift; URL=""; LOCAL=0
     while [ $# -gt 0 ]; do case "$1" in
-      --clients) URL="$2"; shift 2;; --src) SRC="$2"; shift 2;; *) shift;; esac; done
+      --clients) URL="$2"; shift 2;; --src) SRC="$2"; shift 2;; --local) LOCAL=1; shift;; --dir) CLIENTS="$2"; shift 2;; *) shift;; esac; done
+    if [ "$LOCAL" = 1 ] && ! isrepo "$CLIENTS"; then
+      # Sin acceso al repo privado: misma estructura, solo en esta máquina. Más tarde se le puede añadir un remoto.
+      mkdir -p "$CLIENTS/clients" "$CLIENTS/_general"
+      [ -d "$CLIENTS/clients/_plantilla" ] || cp -R "$SKILL_DIR/templates/cliente" "$CLIENTS/clients/_plantilla"
+      [ -f "$CLIENTS/_general/APRENDIZAJES.md" ] || printf '# Aprendizajes generales (sin permiso de escritura en edit-video)\n' > "$CLIENTS/_general/APRENDIZAJES.md"
+      git -C "$CLIENTS" init -q && git -C "$CLIENTS" add -A && { git -C "$CLIENTS" config user.email >/dev/null || git -C "$CLIENTS" config user.email "edit-video@local"; git -C "$CLIENTS" config user.name >/dev/null || git -C "$CLIENTS" config user.name "edit-video"; } && git -C "$CLIENTS" commit -qm "área de clientes local" >/dev/null 2>&1
+    fi
     if ! isrepo "$CLIENTS"; then
       [ -n "$URL" ] || { say "Falta --clients <git-url> del repo privado de clientes"; exit 1; }
       git clone -q "$URL" "$CLIENTS" || { say "No pude clonar $URL (¿tienes acceso?)"; exit 1; }
@@ -84,7 +93,8 @@ case "${1:-status}" in
   new-client)
     s="${2:?uso: sync.sh new-client <slug>}"; d="$CLIENTS/clients/$s"
     [ -e "$d" ] && { say "Ya existe: $d"; exit 0; }
-    cp -R "$CLIENTS/clients/_plantilla" "$d" && sed -i.bak "s/<slug-en-minusculas>/$s/" "$d/CLIENTE.md" && rm -f "$d/CLIENTE.md.bak"
+    TPL="$CLIENTS/clients/_plantilla"; [ -d "$TPL" ] || TPL="$SKILL_DIR/templates/cliente"   # plantilla pública de respaldo
+    mkdir -p "$CLIENTS/clients" && cp -R "$TPL" "$d" && sed -i.bak "s/<slug-en-minusculas>/$s/" "$d/CLIENTE.md" && rm -f "$d/CLIENTE.md.bak"
     say "✓ $d — llena CLIENTE.md con el onboarding"
     ;;
   push)
