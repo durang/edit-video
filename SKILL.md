@@ -2,7 +2,7 @@
 name: edit-video
 description: Professional editing machine for video that ALREADY EXISTS, in levels — 1 Recorte (fast clean clips with captions and logo), 2 Editorial (studio typography, palette, details), 3 Estudio (advanced motion design with an approved proposal), 4 Director (proposed — generated inserts, 3D, music). Includes clipper to turn a long video (or a whole folder) into many short clips, ranked by a clipability rubric, with a thumbnail per clip and automatic face and active-speaker vertical reframing. Captions, cutting dead air, punch-in zooms, title cards, lower thirds, graphic overlays, pop-ups, music and SFX, 16:9 to 9:16 reframing, background removal, 3D objects, a named style (movie trailer, Vox explainer), or assembling several clips (for example shots generated with Seedance, Grok, Veo or Kling) into one finished MP4. Works in any agent that reads SKILL.md (Claude Code, OpenClaw, Hermes Agent, Codex, Cursor…) on top of the HyperFrames skills. Triggers on /edit-video, "edita mi video", "shotgun de estilo", "cambio de diseño", "explora direcciones", "sácame clips", "clips de esta entrevista", "los mejores momentos", "toda esta carpeta", "sigue al que habla", "miniaturas", "hazme un video desde cero", "dónde estamos editando", "where are we editing", "dónde se renderiza", "anima este audio", "promo de mi producto", "nivel 1/2/3", "nivel 3 intensidad 2", "cárgalo más de efectos", "recetario", "ponle subtítulos", "córtale los silencios", "hazlo vertical para Reels", "monta estos clips", "edit my video", "add captions", "cut the pauses", or a video file plus an edit request. Also builds narrated documentaries from a script plus archive footage (word timings from the TTS voice, the client's own render engine allowed, render on the machine the user picks). NOT for generating new footage from a text prompt, and NOT for re-filming one take from new camera angles.
 metadata:
-  version: 3.14.3
+  version: 3.15.0
   author: Sergio Duran
   method: "Let Claude Edit Your Videos — @pauloshimas / The Creator Stack"
   engine: heygen-com/hyperframes
@@ -328,10 +328,11 @@ hacer). Detalle: `references/mejora-continua.md`.
 | `references/shotgun.md` | **Cambiar el diseño**: direcciones, cuadros de estilo, tablero, memoria de gusto |
 | `references/niveles.md` | **Los niveles**: motor, línea de diseño, comandos, aprobación |
 | `references/nivel-3.md` | **Contrato del nivel 3** (siempre avanzado), tiempos, técnicas de HyperFrames, lo que ya no se hace |
-| `references/recetario-3.md` | **Recetario del nivel 3**: efectos probados con tiempos exactos (R1 cierre congelado con recorte) y ejemplos por probar |
+| `references/recetario-3.md` | **Recetario del nivel 3**: efectos probados con tiempos exactos (R1 cierre congelado con recorte · R2 palabra detrás · R3 subtítulos de palabra activa · R4 carrusel de fichas con datos reales · R5 el logo como cerradura · R6 cierre de marca con catálogo en tiras · R7 música de dominio público sintetizada) y ejemplos por probar |
 | `references/logo-motion-tejido.md` | **Logo motion "Tejido"**: isotipo segmentado en piezas → tejido → snap con brillo → crossfade al logo real → wordmark → tagline → destejido → cierre "powered by"; lockup validado contra el PNG original |
 | `scripts/tiempos.py` | Tiempos reales: estimar con trabajos parecidos (`--tipo largo` para piezas > 3 min), avance en %, registrar al terminar |
 | `scripts/subcov.py` | Subtítulos N/N por código: cada palabra dicha contra lo que el motor pinta (QA modo muestreo) |
+| `scripts/onset.py` | Tiempos por palabra pegados a la voz real (inicio al golpe de voz, finales recortados sobre silencio) antes de armar subtítulos |
 | `references/nivel-4.md` | Nivel 4 · Director (propuesto) |
 | `references/pintado-a-mano.md` | **Película con personaje pintado** (gouache + crayón, nivel 4): hoja de modelo, una base por plano, animar editando la pintura, fijar dibujos, hoja de exposición, intercalados, prompts exactos, costos, trampas y revisor |
 | `scripts/pintado/` | `composite_frames.py` (fijar dibujos), `flow_inbetween.py` (intercalados), `exposure_sheet.js` (hoja de exposición + boil) |

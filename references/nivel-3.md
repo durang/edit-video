@@ -108,7 +108,11 @@ MotionPath, ScrambleText y Physics2D**, también para uso comercial.
 | Transiciones | `scale-swap-transition`, `motion-blur-streak`, `theme-crossfade-morph`, máscaras `clip-path` |
 | Vida ambiente | `ambient-glow-bloom`, `sine-wave-loop` (sin `repeat:-1`), grano/papel |
 | Acentos con moderación | `particle-burst`, `chromatic-glitch` (1 vez por pieza como mucho) |
-| Cierre | blueprint `logo-assemble-lockup`, receta "cierre con personaje" de `motion-design.md` |
+| Cierre | blueprint `logo-assemble-lockup`, receta "cierre con personaje" de `motion-design.md`, cierre de marca con el catálogo en tiras (`recetario-3.md` R6) |
+| Subtítulo de palabra activa | `recetario-3.md` R3 (la caja viaja de palabra en palabra; tiempos con `scripts/onset.py`) |
+| Catálogo con datos reales | `recetario-3.md` R4 (carrusel de fichas; datos solo de la fuente del cliente, con fecha) |
+| Intro y cierre con el logo | `recetario-3.md` R5 (el hueco del ícono como máscara que abre y cierra el video) |
+| Música de temporada | `recetario-3.md` R7 (melodía de dominio público sintetizada; mientras no se resuelva L5) |
 
 Antes de escribir a mano: `npx hyperframes add <bloque>` y adaptar (reutilizar primero). Leer
 `hyperframes-creative/references/house-style.md` (la lista de "defaults perezosos" que hay que
@@ -146,6 +150,12 @@ cronometrado. Se completa con:
 4. **Imágenes a generar** con Higgsfield (prompts; nunca texto dentro de la imagen).
 5. **Sonido**: SFX por evento, música (¿cuál, con qué licencia?).
 6. **2–3 cuadros de muestra**: `npx hyperframes snapshot` de un boceto o imágenes de Higgsfield.
+7. **Hoja de variantes**, cuando el cliente todavía no tiene fijados los subtítulos o el intro: una sola
+   imagen con **4 variantes de subtítulos** sobre el mismo cuadro y la misma frase (p. ej. A caja en toda la
+   página · B sin caja, solo la palabra activa con caja · C caja con la activa invertida · D mayúsculas) y el
+   **storyboard del intro** en 4 momentos (0 · ¼ · ½ · apertura). El director elige por letra; lo elegido se
+   guarda en el `CLIENTE.md` y no se vuelve a preguntar. Probado: un comercial aprobado salió con la B y con
+   el intro rápido (`recetario-3.md` R3 y R5).
 
 **PARADA hasta el OK del director.** Después: Pasos 3–9 de `SKILL.md`.
 

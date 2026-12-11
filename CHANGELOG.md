@@ -1,5 +1,25 @@
 # Changelog
 
+## 3.15.0 — 2026-12-10 (lo aprendido en un comercial vertical aprobado, por pedido del director)
+- **`recetario-3.md` R3–R7**, sacadas de una pieza aprobada (hecha con PIL + FFmpeg) y traducidas a
+  HyperFrames: **R3** subtítulos de palabra activa (la caja de color viaja de palabra en palabra; las demás al
+  100 %; el énfasis solo con serif itálica) · **R4** carrusel de fichas con datos reales (fuente del cliente
+  con fecha de verificación, recortes de proporción exacta con assert, texto que se encoge o detiene el
+  armado) · **R5** el hueco del ícono del logo como máscara que abre el video en ≤ 0.85 s y lo cierra ·
+  **R6** cierre de marca de ~7 s con el catálogo en tiras · **R7** música de temporada sin licencia: melodía
+  de dominio público sintetizada, con SFX sintetizados y la mezcla probada. En "Por probar": fotos reales
+  "cámara en mano" (sin IA para el inmueble) y personaje fijo con ficha ([IDENTIDAD] fijo + [ESCENA]).
+- **`scripts/onset.py`** (nuevo, solo librería estándar + ffmpeg): pega el inicio de cada palabra al golpe
+  de voz y recorta los finales estirados sobre silencio. Probado: en el comercial aprobado, el error medio de
+  los inicios frente a los tiempos aprobados bajó de 135 ms (Whisper) a 3 ms (32 palabras, 0.25 s); en una
+  entrevista de 311 palabras con whisper.cpp y fondo, 0 tiempos incoherentes, conserva los campos.
+- **`qa.md`**: `onset.py` antes de armar subtítulos, revisión cuadro a cuadro tras pausas; bloque **Datos
+  del cliente** (precios verificados el día de la entrega, fotos sin estirar ni IA, nada que el cliente no
+  haya publicado); advertencias de la fuente (marca de terceros, dedo frente a la lente) en el informe.
+- **`nivel-3.md`**: §3 apunta a R3–R7; §5 propuesta con **hoja de variantes** (4 subtítulos + storyboard
+  del intro) cuando el cliente no los tiene fijados.
+- `LIMITACIONES.md`: avances en L5 (R7) y L7 (`onset.py`); las dos siguen abiertas.
+
 ## 3.14.3 — 2026-11-15 (radar quincenal)
 - **`troubleshooting.md` · HyperFrames 0.8.226 → 0.9.52** (según sus notas de versión): la 0.9 solo rompe el render
   distribuido (Lambda/Cloud Run), no el local; desde 0.9.9 el CLI ya no salta solo de 0.8 a 0.9

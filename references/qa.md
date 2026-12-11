@@ -60,6 +60,21 @@ video de 8 min son ~1,000 cuadros: caro y poco fiable para un agente cansado).
 - [ ] Al reconstruir o ampliar una prueba a pieza completa, el subtítulo se extiende a **toda** la pieza
       (error real: la prueba de 10 s tenía subtítulo y la pieza completa no, de 10 s al final)
 - [ ] Ningún gráfico tapa el subtítulo; si chocan, se mueve el gráfico
+- [ ] **Tiempos por palabra pegados a la voz.** Antes de armar los subtítulos se corre
+      `python3 SKILL_DIR/scripts/onset.py audio.wav words.json` (mueve cada inicio al golpe de voz real y
+      recorta los finales que se estiran sobre el silencio) y se arma con `words.onset.json`. Después se
+      revisan **cuadro a cuadro** las palabras que vienen tras una pausa o un signo de puntuación: el subtítulo
+      activo no se adelanta ni se atrasa más de 1 cuadro. Probado en un comercial aprobado: el error medio de
+      los inicios bajó de 135 ms (Whisper) a 3 ms. En audio con música o ruido de fondo mueve poco y no
+      sustituye la revisión.
+- [ ] Con palabra activa (`recetario-3.md` R3): las demás palabras siguen al 100 %, nunca en gris
+
+**Datos del cliente (piezas con fichas, precios o cifras)**
+- [ ] Cada precio, medida y código coincide con la fuente del cliente **verificada el día de la entrega**
+      (la fecha queda en el proyecto y en el informe, con la lista de códigos y precios usados)
+- [ ] Ninguna foto estirada, escalada con IA ni vetada por el cliente; el recorte tiene la proporción exacta
+      de su hueco (el armado lo comprueba con un assert, no a ojo)
+- [ ] Ningún dato de mercado, testimonio ni cifra que el cliente no haya publicado
 
 **Recortes de la persona (cierre R1 y congelados)**
 - [ ] La silueta solo puede cortarla el **borde inferior** del cuadro; nunca un lado a media altura
@@ -82,6 +97,9 @@ video de 8 min son ~1,000 cuadros: caro y poco fiable para un agente cansado).
 **Fuente**
 - [ ] Ningún subtítulo quemado del original asomando
 - [ ] Ningún logo o marca de agua del original cortado a medias (o entero o fuera)
+- [ ] Lo que trae la fuente y no se puede quitar (la marca de un tercero al fondo, un dedo frente a la lente, una
+      palabra que la transcripción interpretó) se anota como **advertencia** en el informe de entrega, con su
+      segundo, para que el director decida antes de publicar
 
 **Trazos y gráficos**
 - [ ] Todo trazo que se dibuja (contornos, flechas, arcos, checks) termina **completo y cerrado**;
