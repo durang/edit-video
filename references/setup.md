@@ -12,7 +12,7 @@ para todos.**
 | **HyperFrames** | El motor: escribe el video como página web y lo renderiza en MP4 | Gratis, open source (HeyGen) |
 | **whisper-cpp** | Los oídos: HyperFrames transcribe con él (`whisper-cli`) | Gratis |
 | **FFmpeg** | Los ojos y las tijeras: frames, cortes, audio | Gratis |
-| **Node.js 22+** | Corre HyperFrames | Gratis |
+| **Node.js 22.19+** | Corre HyperFrames (≥ 0.10 lo exige) | Gratis |
 | **Python 3** | Scripts auxiliares | Gratis |
 
 HyperFrames usa el Chrome que tengas (o baja uno) y descarga el modelo de Whisper la primera vez.

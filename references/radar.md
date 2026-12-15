@@ -9,6 +9,79 @@ Una entrada por radar, la más nueva arriba. Formato:
 - Decisión de Sergio: pendiente | sí | no
 ```
 
+## 2026-12-15 · radar quincenal
+
+Issues y PRs abiertos en `durang/edit-video`: **ninguno**. Desde el último radar entró la **3.15.0** (10-dic: R3–R7,
+`onset.py`, datos del cliente en `qa.md`, hoja de variantes) — leída entera; nada que corregir. Fuentes: HyperFrames
+0.9.52 → **0.10.46** (96 versiones; la mayoría Studio y seguridad); los 5 proyectos locales siguen fijados en
+0.8.105/0.8.106. whisper.cpp **1.9.6** (23-nov, mantenimiento + filtro DTW); openai-whisper sin versión nueva; GSAP
+3.15.1; skill de motion de LottieFiles solo arreglos de instalación (17/19-nov); FFmpeg de Homebrew **9.1**, sigue sin
+libass. Higgsfield: FLUX 3.1 Video, Nano Banana 3 y herramientas en el Editing Room (para el nivel 4, quizá).
+
+**Implementado (3.15.1, probado):**
+- **`check.sh` y `setup.sh` piden Node ≥ 22.19**: HyperFrames 0.10.0 (30-nov) declara `node >=22.19.0` y `npx -y
+  hyperframes` (lo que usan `ingest.sh` y `check.sh`) baja la última; antes daban por buena cualquier 22.x. Probado
+  con 8 versiones falsas de `node` (18.20, 22.10, 22.18.9 → falta; 22.19.0, 22.23, 23.1, 24.0, 26.2 → bien), sin node,
+  y con el Node real de la Mac (v22.23.0 → bien). `setup.md`, `niveles.md` e `install.sh` dicen 22.19+.
+- **`troubleshooting.md` · HyperFrames 0.9.52 → 0.10.46** (de sus notas de versión, sin probar: requiere subir): Node
+  22.19, revelado con `clip-path` que repite un cuadro viejo y pierde subtítulos (< 0.10.6, #9190 — toca R1 y R5),
+  `check` con `text_over_face` (≥ 0.9.64), `snapshot --elements` (≥ 0.10.35), sonoridad de voz mono (< 0.10.11),
+  Parakeet vacío en audio bajito (< 0.10.21), memoria y disco en renders pesados, y `hyperframes auto`.
+- **`qa.md`**: avisos `text_over_face` arreglados o justificados (y `faceCheck.ran: true`); hoja a 0.25 s tras cada
+  revelado con `clip-path`/máscara con HyperFrames < 0.10.6.
+
+**Limitaciones:**
+- **L4** · **términos de Mirelo leídos** (mirelo.ai/terms, act. 9-dic): gratis = no comercial y con atribución visible;
+  de pago (Creator US$20/mes en adelante) = comercial; lo generado es del usuario (§7.3) pero lleva marcas de
+  "generado por IA" que no se pueden quitar (§7.5); sin garantía (§6.3). La API se cobra aparte (tabla de uso).
+- **L4/L5** · `media-use resolve --type bgm|sfx` ya busca en el catálogo de HeyGen con la sesión de HyperFrames, sin
+  el CLI `heygen` (≥ 0.10.21, #9546). La doc de la API no dice nada de licencia → sigue sin poder usarse con clientes.
+- **L8** · `text_over_face` (#8074) y `snapshot --elements` (#10004): las dos cosas que faltaban (cara tapada y
+  subtítulos N/N en HyperFrames sin OCR), detrás de subir HyperFrames.
+- **L1** · los recortes de `hyperframes auto` se alinean cuadro a cuadro con el metraje (#9662): candidato a comparar
+  con el de Higgsfield. MatAnyone 2 sin novedad encontrada.
+- **L2** · ningún issue del negro; #9190 es otro fallo de `clip-path` (ya documentado).
+- **L7** · nada para los huecos: whisper.cpp 1.9.6 solo afina DTW; CrisperWhisper 2.0 y Voz (on-device) tienen mejores
+  bordes de palabra — requieren instalar. `onset.py` sigue siendo el arreglo.
+- **L9** · DeepTalk-ASD (PyPI, LR-ASD + VAD + embedding de voz) — requiere instalar; licencia por ver.
+- **L10** · `mlx-gen` ≥ 0.18.13 con SeedVR2 3B en 4 bits (el 7B q8 pide ~8.9 GiB, no cabe en 8 GB).
+
+**Propuestas (decide Sergio):**
+- **Subir HyperFrames a ≥ 0.10.46 en un proyecto de prueba** (con permiso; sigue pendiente desde el 1-oct y ahora el
+  salto es 0.8 → 0.10). Trae lo de los tres radares anteriores + `text_over_face`, `snapshot --elements` y #9190.
+  Prueba: re-render de una pieza vieja con R1 + `qa.sh`; `check` sobre un 9:16 con subtítulos cerca de la cara; y el
+  caso L2.
+- **`subcov.py --hyperframes`** (cuando haya ≥ 0.10.35): leer el JSON de `snapshot --elements` en el tiempo medio de cada
+  palabra en vez de pedirle al motor que exporte. Cambia un script con una herramienta nueva → no es "obvio" hoy.
+- **L4 · Mirelo de pago para SFX** (o seguir con la biblioteca de `media-use` + síntesis): con la marca de IA no
+  removible, antes de usarlo en piezas de cliente, preguntar si al cliente le importa. Prueba: 3 SFX para una pieza de
+  nivel 3 en el plan Creator y revisar el archivo (metadatos/marca).
+- **`hyperframes auto` como borrador, no como motor**: correrlo sobre la toma para sacar ideas de la hoja de variantes
+  (`nivel-3.md` §5), nunca como entrega; un efecto cada ~4 s choca con "la intensidad es un techo" y con la propuesta
+  aprobada. Requiere sesión de HeyGen y puede gastar créditos.
+- **Tarea programada del radar**: su texto sigue diciendo `~/clawd/projects/edit-video` (cuarto radar que tiene que
+  buscar el repo). Cambiarlo a `~/clawd/projects/Edit Video/edit-video`.
+- **WIP sin subir en el repo de clientes**, el mismo desde el 1-nov (`_general/tiempos.jsonl`, `APRENDIZAJES.md` de dos
+  clientes y un `kit/ESTILO.md`): apartado otra vez con `git stash` para que `sync.sh push` no lo suba, y devuelto al
+  terminar. Subirlo quien lo escribió, o decir si se descarta.
+- Siguen pendientes: clipper a −14 LUFS (hoy `loudnorm I=-16`), Parakeet / `--engine whisper` fijo, Sonilo (L5),
+  MatAnyone 2, SeedVR2, safe zone del rótulo en y ≥ 270, línea de material de terceros en `clipper.md`.
+
+**Niveles 2 y 3:** sin datos que cambien el contrato ni la línea editorial. Emplifi (mar-2026, Reels de Facebook):
+voz en los primeros 3 s sube la retención a 3 s un 11.7 % y a 10 s un 24.7 %; el texto encima suma poco cuando ya hay
+voz (+5.1 % a 3 s) → refuerza §1.1 (gancho hablado + legible) y que el subtítulo no tiene que gritar. Guías de
+subtítulos (blitzcut, act. 11-nov): 55–75 px a 1080 de ancho, 1–3 palabras por renglón, una palabra resaltada,
+animación sutil por palabra, "Hormozi" saturado → R3 (63 px, ≤ 3 palabras) y el nivel 2 (80 px, 3 palabras, caja)
+siguen en rango. OpusClip "11 estéticas" (may-2026): las que tocan a los niveles 2–3 son "talking head estático" con
+subtítulos, "documental" (zooms lentos, un grade, pocos subtítulos) y "cinematográfico de teléfono" (grano ligero, un
+LUT) → encajan con la vida ambiente y el grade del contrato. Tendencias 2027 (fueler, garagefarm, renderforest):
+tipografía cinética como formato, "sistemas de movimiento de marca" (intro completa 3–5 s + sting de 1–2 s) y lo
+hecho a mano → coincide con R5/R6 y el logo motion "Tejido"; quizá documentar el sting de 1–2 s como variante de R6.
+Safe zones: siguen sin fuente oficial para Reels orgánicos; para anuncios, Meta pide el 40 % inferior libre
+(lilachbullock) → la propuesta del rótulo y del 35 % con CTA sigue.
+
+- Decisión de Sergio: pendiente
+
 ## 2026-11-15 · radar quincenal
 
 Issues y PRs abiertos en `durang/edit-video`: **ninguno** (tampoco cerrados). Desde el último radar no hubo commits

@@ -88,7 +88,9 @@ video de 8 min son ~1,000 cuadros: caro y poco fiable para un agente cansado).
       esa posición** en lugar de rehacerlo
 
 **Composición**
-- [ ] Nada encima de la cara
+- [ ] Nada encima de la cara. Con HyperFrames ≥ 0.9.64, además: cada aviso `text_over_face` de
+      `npx hyperframes check` arreglado o justificado (marcado con `data-layout-allow-on-face`), y
+      `layout.faceCheck.ran` en `true` — si es `false` no miró, y vale la revisión a ojo (`troubleshooting.md`)
 - [ ] Nada de texto fuera de la safe zone
 - [ ] Márgenes iguales en todos los bloques
 - [ ] Un solo acento dominante por pantalla
@@ -116,6 +118,8 @@ video de 8 min son ~1,000 cuadros: caro y poco fiable para un agente cansado).
       fondo puede saltar de zoom en 3 de cada 8 cuadros, o un tramo saltar en su primer cuadro, aunque el
       preview esté limpio (`troubleshooting.md`, versión de HyperFrames). Lo mismo donde un `set` o un corte
       interrumpe un tween del mismo elemento con HyperFrames < 0.9.20 (puede salir en blanco)
+- [ ] **Revelado con `clip-path` o máscara (R1, R5) en HyperFrames < 0.10.6**: hoja a 0.25 s de los 2 s que siguen; si
+      un tramo quieto repite un cuadro de la escena anterior o pierde los subtítulos, es #9190 (`troubleshooting.md`)
 
 **Técnico**
 - [ ] Duración, resolución y fps correctos · audio presente y en sincronía

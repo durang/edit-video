@@ -62,7 +62,7 @@ versión de `check.sh`). Un servicio apuntando a una copia vieja diverge en sile
 | | Agente solo | Necesita |
 |---|---|---|
 | 1 y 2 | Sí, de principio a fin | Python 3, FFmpeg **con libass**, Whisper (o una transcripción ya hecha) |
-| 3 | Construye solo; **el director aprueba la propuesta y revisa** | Lo de 1–2 + Node 22, HyperFrames, Chrome headless |
+| 3 | Construye solo; **el director aprueba la propuesta y revisa** | Lo de 1–2 + Node 22.19+, HyperFrames, Chrome headless |
 | 4 | Construye solo; **el director aprueba tratamiento e insertos** | Lo de 3 + acceso a Seedance / Higgsfield (créditos) |
 
 Todos pasan por el **revisor final** (`scripts/qa.sh`) y dejan **aprendizaje** (Paso 9): lo general

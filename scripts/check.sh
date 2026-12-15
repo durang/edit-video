@@ -32,10 +32,11 @@ if [ "$OS" = "Darwin" ]; then PM="brew install"; else PM="sudo apt-get install -
 
 echo "── edit-video · preflight ──"
 
-# Node 22+
+# Node 22.19+ (HyperFrames ≥ 0.10.0 pide node >=22.19.0, y `npx -y hyperframes` baja la última)
 if command -v node >/dev/null 2>&1; then
-  v=$(node -v | sed 's/^v//' | cut -d. -f1)
-  if [ "${v:-0}" -ge 22 ]; then g "Node $(node -v)"; else b "Node $(node -v) — hace falta 22 o más" "$PM node"; fi
+  nv=$(node -v | sed 's/^v//'); nM=$(printf '%s' "$nv" | cut -d. -f1); nm=$(printf '%s' "$nv" | cut -d. -f2)
+  if [ "${nM:-0}" -gt 22 ] 2>/dev/null || { [ "${nM:-0}" -eq 22 ] && [ "${nm:-0}" -ge 19 ]; } 2>/dev/null; then g "Node v$nv"
+  else b "Node v$nv — hace falta 22.19 o más (HyperFrames ≥ 0.10)" "$( [ "$OS" = Darwin ] && echo 'brew upgrade node' || echo "$PM nodejs  (o nodesource setup_22.x)")"; fi
 else b "Node no está instalado" "$PM node"; fi
 
 # FFmpeg + ffprobe

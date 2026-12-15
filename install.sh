@@ -25,7 +25,7 @@ else
   AGENTS="${AGENTS#,}"
 fi
 [ -n "$AGENTS" ] || { echo "No detecté ningún agente. Pásalo a mano: bash install.sh claude-code"; exit 1; }
-command -v npx >/dev/null 2>&1 || { echo "Falta Node.js 22+ (trae npx). macOS: brew install node · Linux: https://nodejs.org"; exit 1; }
+command -v npx >/dev/null 2>&1 || { echo "Falta Node.js 22.19+ (trae npx). macOS: brew install node · Linux: https://nodejs.org"; exit 1; }
 echo "Agentes: $AGENTS"
 
 # npx skills quiere un -a por agente

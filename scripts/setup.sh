@@ -48,7 +48,9 @@ fi
 PLAN=()      # comandos a correr
 NOTES=()     # cosas que no se pueden automatizar
 
-node_ok(){ have node && [ "$(node -v | sed 's/^v//' | cut -d. -f1)" -ge 22 ] 2>/dev/null; }
+# HyperFrames ≥ 0.10.0 pide node >=22.19.0 (npx baja la última)
+node_ok(){ have node || return 1; local v M m; v=$(node -v | sed 's/^v//'); M=${v%%.*}; m=$(printf '%s' "$v" | cut -d. -f2)
+  [ "$M" -gt 22 ] 2>/dev/null || { [ "$M" -eq 22 ] && [ "$m" -ge 19 ]; } 2>/dev/null; }
 
 case "$OS" in
   Darwin)
@@ -74,7 +76,7 @@ case "$OS" in
   MINGW*|MSYS*|CYGWIN*)
     NOTES+=("Windows: en PowerShell → winget install OpenJS.NodeJS.LTS; winget install Gyan.FFmpeg; winget install Python.Python.3.13")
     ;;
-  *) NOTES+=("Sistema no reconocido ($OS). Hace falta: Node 22+, FFmpeg, Python 3 y whisper.cpp.") ;;
+  *) NOTES+=("Sistema no reconocido ($OS). Hace falta: Node 22.19+, FFmpeg, Python 3 y whisper.cpp.") ;;
 esac
 
 # Skills de HyperFrames en cada agente

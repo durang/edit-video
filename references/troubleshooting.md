@@ -90,6 +90,29 @@ siguen en la versión fijada en su `package.json`.
 | **Render largo que llena el disco** (metraje 4K en una pieza 1080p, máquina de 8 GB o disco externo justo) | Desde **0.9.40** el render local extrae cada video al tamaño en que se ve; con captura por tramos, `HF_VIDEO_FRAME_WINDOW=true` (≥ 0.9.17) extrae solo los cuadros de cada tramo y los borra al acabarlo. Desde **0.9.13** un render que se atasca cargando reintenta con menos workers en vez de colgarse |
 | Texto fuera de la safe zone de 9:16 | Desde **0.9.44** `npx hyperframes check` avisa (`outside_safe_zone`, no falla) del texto —subtítulos incluidos— fuera de las zonas seguras de TikTok, Reels y Shorts (#7680); `--safe-zone tiktok\|reels\|shorts\|standard\|off`. No sustituye la regla dura 6 ni la revisión: la complementa (L8) |
 
+### Radar 2026-12-15 (HyperFrames 0.9.52 → 0.10.46; según sus notas de versión, sin probar aquí)
+
+**0.10.0 (30-nov) exige Node ≥ 22.19** (`engines: node >=22.19.0`, #9088). `ingest.sh` y `check.sh` usan `npx -y
+hyperframes`, que baja la última: con Node 22.0–22.18 el CLI nuevo puede no arrancar y la transcripción falla aunque
+el proyecto esté fijado en una versión vieja. `check.sh` lo avisa desde la 3.15.1. Lo demás de 0.10 es render
+distribuido y Studio; el render local no cambia de forma.
+
+| Defecto | Arreglo |
+|---|---|
+| **`ingest.sh` o `check.sh` fallan al llamar a HyperFrames** ("HyperFrames CLI no responde", error de `engines` o de Undici) | Node < 22.19 con HyperFrames ≥ 0.10.0. `node -v`; subir Node (con permiso) o, mientras, fijar la versión: `npx -y hyperframes@0.9.107 …` |
+| **Tras un revelado con `clip-path` (o una máscara), el render repite un cuadro de la escena anterior** durante un tramo sin animación, y **los subtítulos de ese tramo desaparecen**; el preview se ve bien | Arreglado en **0.10.6** (#9190, captura por lotes que reutilizaba un cuadro "estático" viejo). Toca R1 (cierre con `clip-path`) y R5 (máscara del logo). Con versión vieja: hoja de contacto a 0.25 s en los 2 s que siguen a cada revelado, y que un elemento (vida ambiente) se mueva siempre en ese tramo |
+| **Texto encima de una cara** | Desde **0.9.64** `npx hyperframes check` avisa (`text_over_face`, solo *info*, nunca falla `--strict`) cuando un texto tapa ≥ 5 % de una cara del video que tiene debajo, con el segundo y la fracción tapada (#8074). `layout.faceCheck.ran: false` = no pudo mirar (no es "limpio"). Lo intencional se marca con `data-layout-allow-on-face` (p. ej. R2 si la palabra va delante). No sustituye "nada encima de la cara" de `qa.md`: la complementa (L8) |
+| Saber **qué elementos se ven** en un cuadro (subtítulos N/N sin OCR) | Desde **0.10.35** `npx hyperframes snapshot --elements out.json` escribe, por cada cuadro capturado, los elementos visibles con su texto y su caja (recortada por overflow, `clip-path` y máscaras) (#10004). Candidato para que `subcov.py` lea lo que HyperFrames pinta (L8) |
+| Una voz **mono** sale con otro volumen tras `normalize` | Antes de **0.10.11** la sonoridad de un clip mono se leía mal (#9309). El master a −14 LUFS se sigue haciendo con FFmpeg (`qa.md`) |
+| `transcribe --engine parakeet` devuelve una transcripción **vacía** en una grabación bajita | Desde **0.10.21** sube primero el volumen (#9123). Con versión vieja: normalizar el `audio.wav` antes |
+| Render pesado que **se queda sin memoria** (Mac de 8 GB) o **sin disco** | Desde **0.9.81** arranca solo los navegadores que caben en memoria; desde **0.10.10** un render que no cabe en disco transmite los cuadros en vez de guardarlos. No cambia la regla de 2 workers de `donde-renderizar.md` |
+| Música y SFX del catálogo de HeyGen pedían el CLI `heygen` aparte | Desde **0.10.21** `media-use resolve --type bgm\|sfx` busca con la sesión de `hyperframes auth login` (#9546). La licencia del catálogo sigue sin publicarse (L4, L5): no se usa en piezas de cliente hasta leerla |
+
+**`hyperframes auto` (≥ 0.10.11, #9260):** un comando nuevo que pone efectos y subtítulos sobre un *talking head*
+con el servicio de HeyGen (sesión propia; puede gastar créditos), un efecto cada ~4 s, recortes de la persona incluidos.
+No está en el flujo de este skill: va contra la regla "cada efecto necesita un motivo en lo que se dice" y la
+aprobación previa del nivel 3. Se anota en `radar.md` como "quizá" (borrador para la hoja de variantes).
+
 ## Disco externo (macOS)
 
 - **Se llenó el disco interno aunque el proyecto estaba en el externo**: el disco no estaba montado y

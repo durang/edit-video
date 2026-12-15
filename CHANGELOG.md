@@ -1,5 +1,20 @@
 # Changelog
 
+## 3.15.1 — 2026-12-15 (radar quincenal)
+- **`check.sh` y `setup.sh` piden Node ≥ 22.19** (antes, cualquier 22.x): HyperFrames 0.10.0 (30-nov) declara
+  `node >=22.19.0` y `npx -y hyperframes`, que usan `ingest.sh` y `check.sh`, baja la última. Probado con 8 versiones
+  de `node` falsas (18.20, 22.10 y 22.18.9 fallan; 22.19.0, 22.23, 23.1, 24.0 y 26.2 pasan), sin node y con el Node
+  real. `setup.md`, `niveles.md` e `install.sh` dicen 22.19+.
+- **`troubleshooting.md` · HyperFrames 0.9.52 → 0.10.46** (según sus notas de versión, sin probar aquí): Node 22.19
+  (#9088); tras un revelado con `clip-path` o máscara el render repetía un cuadro viejo y perdía los subtítulos
+  (< 0.10.6, #9190; toca R1 y R5); `check` avisa del texto encima de una cara (`text_over_face`, ≥ 0.9.64, #8074);
+  `snapshot --elements` (≥ 0.10.35, #10004); sonoridad de voz mono (< 0.10.11); Parakeet vacío en audio bajito
+  (< 0.10.21); memoria y disco en renders pesados; música y SFX de HeyGen con la sesión de HyperFrames (#9546);
+  `hyperframes auto`, fuera del flujo.
+- **`qa.md`**: avisos `text_over_face` arreglados o justificados y `faceCheck.ran: true` (Composición); hoja a 0.25 s
+  tras cada revelado con `clip-path`/máscara con HyperFrames < 0.10.6 (Movimiento).
+- `LIMITACIONES.md` y `radar.md`: términos de Mirelo leídos (L4), pistas en L1, L2, L5, L7, L8, L9 y L10.
+
 ## 3.15.0 — 2026-12-10 (lo aprendido en un comercial vertical aprobado, por pedido del director)
 - **`recetario-3.md` R3–R7**, sacadas de una pieza aprobada (hecha con PIL + FFmpeg) y traducidas a
   HyperFrames: **R3** subtítulos de palabra activa (la caja de color viaja de palabra en palabra; las demás al
